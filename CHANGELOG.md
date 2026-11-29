@@ -1,3 +1,21 @@
+# [2.0.0](https://github.com/jamaybyrone/react-schema-markup/compare/v1.4.0...v2.0.0) (2026-11-29)
+
+
+### Features
+
+* render all schema components server-side ([#44](https://github.com/jamaybyrone/react-schema-markup/issues/44)) ([d41dbb4](https://github.com/jamaybyrone/react-schema-markup/commit/d41dbb4b110cba80541b73807dd69b4f3e5e92a0))
+
+
+### BREAKING CHANGES
+
+* RichBreadCrumbs no longer reads window.location and
+requires a `url` or `items` prop; without either it renders nothing.
+RichPhotos no longer defaults license and acquireLicensePage to
+<origin>/license. RichProduct no longer defaults sellerName to
+"Default Seller" or currency to "USD". Empty sameAs arrays are omitted
+rather than emitted as []. Passing next/script as ScriptWrap is
+deprecated because it prevents server rendering.
+
 # [1.4.0](https://github.com/jamaybyrone/react-schema-markup/compare/v1.3.2...v1.4.0) (2026-08-22)
 
 
