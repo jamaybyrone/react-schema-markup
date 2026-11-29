@@ -6,6 +6,7 @@ import JsonLd from "./JsonLd";
 const RichSoftwareApplication: FC<RichSoftwareApplicationProps> = ({
   app,
   ScriptWrap,
+  extra,
 }) => {
   const {
     name,
@@ -31,11 +32,13 @@ const RichSoftwareApplication: FC<RichSoftwareApplicationProps> = ({
     description,
     image,
     url,
-    offers: price && {
-      "@type": "Offer",
-      price,
-      priceCurrency: currency,
-    },
+    offers: price
+      ? {
+          "@type": "Offer",
+          price,
+          priceCurrency: currency,
+        }
+      : undefined,
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue,
@@ -45,7 +48,7 @@ const RichSoftwareApplication: FC<RichSoftwareApplicationProps> = ({
     },
   } as WithContext<SoftwareApplication>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichSoftwareApplication;

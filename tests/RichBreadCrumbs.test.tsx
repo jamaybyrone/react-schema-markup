@@ -6,11 +6,10 @@ import React from "react";
 import RichBreadCrumbs from "../src/RichBreadCrumbs";
 import { RichBreadCrumbDataProps } from "../src/types/breadcrumb";
 
-const setup = (props: RichBreadCrumbDataProps, locationOverride: string) => {
-  window.history.pushState({}, "", locationOverride);
-
-  return render(<RichBreadCrumbs {...props} />);
-};
+const setup = (props: Partial<RichBreadCrumbDataProps>, url: string) =>
+  render(
+    <RichBreadCrumbs {...({ ...props, url } as RichBreadCrumbDataProps)} />
+  );
 const testCases = [
   {
     scenario: "renders breadcrumb correctly without trailing slash",
@@ -72,7 +71,7 @@ const testCases = [
     },
   },
   {
-    description: "handles unsupported locales",
+    scenario: "handles unsupported locales",
     locationOverride: "http://localhost/es/products",
     props: { supportedLocales: ["fr", "de"] },
     expectedJsonLd: {
@@ -106,10 +105,7 @@ describe("RichBreadCrumbData", () => {
   it.each(testCases)(
     "$scenario",
     ({ locationOverride, props, expectedJsonLd }) => {
-      const { container } = setup(
-        props as RichBreadCrumbDataProps,
-        locationOverride
-      );
+      const { container } = setup(props, locationOverride);
 
       const scriptTag = container.querySelector("script");
       expect(scriptTag).toBeInTheDocument();
@@ -118,4 +114,35 @@ describe("RichBreadCrumbData", () => {
       expect(jsonLd).toEqual(expectedJsonLd);
     }
   );
+
+  it("renders an explicit items trail", () => {
+    const { container } = render(
+      <RichBreadCrumbs
+        items={[
+          { name: "Home", url: "https://example.com" },
+          { name: "Stockport Studio", url: "https://example.com/stockport" },
+        ]}
+      />
+    );
+    const jsonLd = JSON.parse(
+      container.querySelector("script")?.textContent || "{}"
+    );
+    expect(jsonLd.itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://example.com" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Stockport Studio",
+        item: "https://example.com/stockport",
+      },
+    ]);
+  });
+
+  it("uses a custom homeName", () => {
+    const { container } = setup({ homeName: "Start" }, "https://example.com/a");
+    const jsonLd = JSON.parse(
+      container.querySelector("script")?.textContent || "{}"
+    );
+    expect(jsonLd.itemListElement[0].name).toBe("Start");
+  });
 });

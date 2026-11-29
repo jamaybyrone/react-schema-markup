@@ -1,15 +1,17 @@
 import { Article, WithContext } from "schema-dts";
 import React, { FC } from "react";
 import { RichArticleProps } from "@/types/article";
+import { agent } from "./schemaHelpers";
 import JsonLd from "./JsonLd";
 
-const RichArticle: FC<RichArticleProps> = ({ article, ScriptWrap }) => {
+const RichArticle: FC<RichArticleProps> = ({ article, ScriptWrap, extra }) => {
   const {
     headline,
     description,
     image,
     authorName,
     authorUrl,
+    authors,
     publisherName,
     publisherLogo,
     datePublished,
@@ -24,11 +26,9 @@ const RichArticle: FC<RichArticleProps> = ({ article, ScriptWrap }) => {
     headline,
     description,
     image,
-    author: {
-      "@type": "Person",
-      name: authorName,
-      url: authorUrl,
-    },
+    author: authors
+      ? authors.map(agent)
+      : agent({ name: authorName, url: authorUrl }),
     publisher: {
       "@type": "Organization",
       name: publisherName,
@@ -46,7 +46,7 @@ const RichArticle: FC<RichArticleProps> = ({ article, ScriptWrap }) => {
     url,
   } as WithContext<Article>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichArticle;

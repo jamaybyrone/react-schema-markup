@@ -6,6 +6,7 @@ import JsonLd from "./JsonLd";
 const RichLearningResource: FC<RichLearningResourceProps> = ({
   resource,
   ScriptWrap,
+  extra,
 }) => {
   const {
     name,
@@ -30,7 +31,7 @@ const RichLearningResource: FC<RichLearningResourceProps> = ({
     assesses,
   } as WithContext<LearningResource>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichLearningResource;

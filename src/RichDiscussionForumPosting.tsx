@@ -6,6 +6,7 @@ import JsonLd from "./JsonLd";
 const RichDiscussionForumPosting: FC<RichDiscussionForumPostingProps> = ({
   posting,
   ScriptWrap,
+  extra,
 }) => {
   const {
     url,
@@ -53,7 +54,7 @@ const RichDiscussionForumPosting: FC<RichDiscussionForumPostingProps> = ({
       interactionStatistic.length > 0 ? interactionStatistic : undefined,
   } as WithContext<DiscussionForumPosting>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichDiscussionForumPosting;

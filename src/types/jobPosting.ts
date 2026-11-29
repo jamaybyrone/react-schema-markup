@@ -27,4 +27,5 @@ export interface JobPostingType {
 export interface RichJobPostingProps {
   job: JobPostingType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

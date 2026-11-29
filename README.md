@@ -13,7 +13,8 @@ This package aims to streamline the integration of [Google's Structured Data](ht
 - **SEO-Optimized**: Helps improve your website's visibility in search engines with structured data, enabling rich snippets, carousels, and more.
 - **Fully Customizable**: You can customize the schema data for your specific needs while using the components.
 - **Small & Lightweight**: The package is optimized for performance with minimal dependencies.
-- **Automatic Breadcrumbs**: Using the <RichBreadCrumbs/> will automatically generate breadcrumb schema data for your website.
+- **Automatic Breadcrumbs**: `<RichBreadCrumbs url={pageUrl} />` generates breadcrumb schema data from the page URL.
+- **Server-rendered**: JSON-LD is in the initial HTML, with no client-side JavaScript needed.
 
 
 
@@ -57,11 +58,16 @@ Here are some of the schema types that react-schema-markup currently supports:
 - [Speakable](https://developers.google.com/search/docs/appearance/structured-data/speakable)
 - [Vehicle Listing](https://developers.google.com/search/docs/appearance/structured-data/vehicle-listing)
 - [Video](https://developers.google.com/search/docs/appearance/structured-data/video)
-- [WebSite (sitelinks search box)](https://developers.google.com/search/docs/appearance/structured-data/sitelinks-searchbox)
+- [WebSite](https://developers.google.com/search/docs/appearance/site-names)
 
-The below are clientside only:
-- Breadcrumbs
-- Photos
+### Rich result availability
+Google has stopped showing, or limited, rich results for some of these types. The markup is still valid schema.org and can still help search engines understand the page, but don't expect a rich result. Check [Google's search gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) for the current list.
+
+- **Claim Review, Course Info, Vehicle Listing:** Google announced in June 2025 that these rich results are being phased out.
+- **FAQ:** rich results are only shown for well-known government and health sites (since 2023).
+- **Sitelinks search box** (`RichWebSite`'s `searchUrlTemplate`): retired in 2024. `RichWebSite` is still useful for [site names](https://developers.google.com/search/docs/appearance/site-names) via `name` and `alternateName`.
+
+Every component renders on the server: the JSON-LD `<script>` is in the initial HTML, so all crawlers can read it, not only those that run JavaScript. The components are plain functions with no hooks or browser APIs, so they work in React Server Components and in client components alike.
 
 You can easily integrate any of these schema types into your React components by importing the respective components from react-schema-markup.
 
@@ -74,26 +80,57 @@ Below is an example of `RichBreadCrumbs`.
 
 For more examples and usages please see the tests folder.
 
-### SSR
-Each component takes a Wrapper component ```ScriptWrap``` this is to allow to pass in custom scrip tags:
+### Server rendering (Next.js App Router and others)
+Render the components directly. They output a plain `<script type="application/ld+json">`, which is what [Next.js recommends for JSON-LD](https://nextjs.org/docs/app/guides/json-ld):
 
 ```tsx
-import Script from 'next/script'
-import { RichBreadCrumbs } from 'react-schema-markup'
-...
+import { RichOrganization } from 'react-schema-markup'
 
-<RichBreadCrumbs ScriptWrap={Script} />
+export default function Page() {
+  return <RichOrganization organization={org} />
+}
 ```
+
+Every component accepts an `extra` prop, which is shallow-merged over the generated object. Use it for fields a component doesn't cover:
+
+```tsx
+<RichProduct
+  product={product}
+  extra={{ '@id': 'https://example.com/p/1#product', color: 'Black' }}
+/>
+```
+
+For a schema type without a dedicated component, use `JsonLd` directly. It renders on the server and escapes the output safely:
+
+```tsx
+import { JsonLd } from 'react-schema-markup'
+
+<JsonLd data={{ '@context': 'https://schema.org', '@type': 'TattooParlor', name: 'Example' }} />
+```
+
+> **Don't pass `next/script` as `ScriptWrap`.** `next/script` injects the tag client-side, so the JSON-LD would be missing from the server HTML. `ScriptWrap` is deprecated and kept only for backwards compatibility.
 
 `RichBreadCrumbs` **Component**
 
-The Breadcrumbs component generates structured breadcrumb data for a website.
+The Breadcrumbs component generates structured breadcrumb data. Pass the page's absolute `url` and the trail is derived from its path:
 ```tsx
 import { RichBreadCrumbs } from 'react-schema-markup'
 ...
 
-<RichBreadCrumbs/>
+<RichBreadCrumbs url="https://www.example.com/tester/big/spender" />
 ```
+
+Or pass an explicit trail with `items`:
+```tsx
+<RichBreadCrumbs
+  items={[
+    { name: 'Home', url: 'https://www.example.com' },
+    { name: 'Stockport Studio', url: 'https://www.example.com/stockport' },
+  ]}
+/>
+```
+
+Options: `homeName` (default `"Home"`), `supportedLocales` (default `["en", "fr", "es", "de"]`; a leading locale segment is skipped), `includeTrailingSlash` (default `false`). The helper `breadcrumbsFromUrl(url, options)` is exported too.
 
 Given this url: https://www.example.com/tester/big/spender
 

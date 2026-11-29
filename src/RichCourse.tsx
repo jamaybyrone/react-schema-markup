@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { RichCourseProps } from "@/types/course";
 import JsonLd from "./JsonLd";
 
-const RichCourse: FC<RichCourseProps> = ({ course, ScriptWrap }) => {
+const RichCourse: FC<RichCourseProps> = ({ course, ScriptWrap, extra }) => {
   const {
     name,
     description,
@@ -27,20 +27,24 @@ const RichCourse: FC<RichCourseProps> = ({ course, ScriptWrap }) => {
       name: providerName,
       sameAs: providerUrl,
     },
-    offers: price && {
-      "@type": "Offer",
-      price,
-      priceCurrency: currency,
-    },
-    aggregateRating: ratingValue &&
-      ratingCount && {
-        "@type": "AggregateRating",
-        ratingValue,
-        ratingCount,
-      },
+    offers: price
+      ? {
+          "@type": "Offer",
+          price,
+          priceCurrency: currency,
+        }
+      : undefined,
+    aggregateRating:
+      ratingValue != null && ratingCount
+        ? {
+            "@type": "AggregateRating",
+            ratingValue,
+            ratingCount,
+          }
+        : undefined,
   } as WithContext<Course>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichCourse;

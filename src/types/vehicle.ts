@@ -21,4 +21,5 @@ export interface VehicleType {
 export interface RichVehicleProps {
   vehicle: VehicleType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

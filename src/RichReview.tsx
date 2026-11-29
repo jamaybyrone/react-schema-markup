@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { RichReviewProps } from "@/types/review";
 import JsonLd from "./JsonLd";
 
-const RichReview: FC<RichReviewProps> = ({ review, ScriptWrap }) => {
+const RichReview: FC<RichReviewProps> = ({ review, ScriptWrap, extra }) => {
   const {
     itemReviewedName,
     itemReviewedType = "Product",
@@ -40,7 +40,7 @@ const RichReview: FC<RichReviewProps> = ({ review, ScriptWrap }) => {
     },
   } as WithContext<Review>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichReview;

@@ -13,4 +13,5 @@ export interface DiscussionForumPostingType {
 export interface RichDiscussionForumPostingProps {
   posting: DiscussionForumPostingType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

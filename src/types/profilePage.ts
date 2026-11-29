@@ -14,4 +14,5 @@ export interface ProfilePageType {
 export interface RichProfilePageProps {
   profile: ProfilePageType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

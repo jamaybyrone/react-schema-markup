@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { RichRecipeProps } from "@/types/recipe";
 import JsonLd from "./JsonLd";
 
-const RichRecipe: FC<RichRecipeProps> = ({ recipe, ScriptWrap }) => {
+const RichRecipe: FC<RichRecipeProps> = ({ recipe, ScriptWrap, extra }) => {
   const {
     name,
     image,
@@ -44,19 +44,23 @@ const RichRecipe: FC<RichRecipeProps> = ({ recipe, ScriptWrap }) => {
     keywords,
     recipeIngredient,
     recipeInstructions,
-    nutrition: calories && {
-      "@type": "NutritionInformation",
-      calories,
-    },
-    aggregateRating: ratingValue &&
-      ratingCount && {
-        "@type": "AggregateRating",
-        ratingValue,
-        ratingCount,
-      },
+    nutrition: calories
+      ? {
+          "@type": "NutritionInformation",
+          calories,
+        }
+      : undefined,
+    aggregateRating:
+      ratingValue != null && ratingCount
+        ? {
+            "@type": "AggregateRating",
+            ratingValue,
+            ratingCount,
+          }
+        : undefined,
   } as WithContext<Recipe>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichRecipe;

@@ -14,4 +14,5 @@ export interface LearningResourceType {
 export interface RichLearningResourceProps {
   resource: LearningResourceType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

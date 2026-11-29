@@ -15,4 +15,5 @@ export interface CourseType {
 export interface RichCourseProps {
   course: CourseType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

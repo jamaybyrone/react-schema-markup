@@ -16,4 +16,5 @@ export interface MovieType {
 export interface RichMovieProps {
   movie: MovieType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

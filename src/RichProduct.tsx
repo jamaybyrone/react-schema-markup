@@ -1,30 +1,51 @@
-import { Product, Offer, WithContext } from "schema-dts";
+import { Product, WithContext } from "schema-dts";
 import React, { FC } from "react";
-import { RichProductProps } from "@/types/product";
+import { ProductReviewType, RichProductProps } from "@/types/product";
+import { aggregateRating, nonEmpty } from "./schemaHelpers";
 import JsonLd from "./JsonLd";
 
-const RichProduct: FC<RichProductProps> = ({ product, ScriptWrap }) => {
+const review = (r: ProductReviewType) => ({
+  "@type": "Review",
+  author: { "@type": "Person", name: r.authorName },
+  reviewRating: {
+    "@type": "Rating",
+    ratingValue: r.ratingValue,
+    bestRating: r.bestRating,
+    worstRating: r.worstRating,
+  },
+  reviewBody: r.reviewBody,
+  datePublished: r.datePublished,
+});
+
+const RichProduct: FC<RichProductProps> = ({ product, ScriptWrap, extra }) => {
   const {
     name,
     description,
     sku,
+    gtin,
+    mpn,
     brand,
     price,
-    currency = "USD", // Default currency if not provided
+    currency,
+    priceValidUntil,
     url,
     image,
-    availability = "InStock", // Default to "InStock" if not provided
+    availability = "InStock",
+    itemCondition = "NewCondition",
     offersUrl,
-    sellerName = "Default Seller", // Default seller name if not provided
+    sellerName,
+    aggregateRating: rating,
+    reviews,
   } = product;
 
-  // Structured data in JSON-LD format
-  const jsonLd: WithContext<Product> = {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
     description,
     sku,
+    gtin,
+    mpn,
     brand: {
       "@type": "Brand",
       name: brand,
@@ -33,19 +54,21 @@ const RichProduct: FC<RichProductProps> = ({ product, ScriptWrap }) => {
       "@type": "Offer",
       url: offersUrl ?? url,
       priceCurrency: currency,
-      price: price,
-      itemCondition: "https://schema.org/NewCondition",
+      price,
+      priceValidUntil,
+      itemCondition: `https://schema.org/${itemCondition}`,
       availability: `https://schema.org/${availability}`,
-      seller: {
-        "@type": "Organization",
-        name: sellerName,
-      },
-    } as Offer,
+      seller: sellerName
+        ? { "@type": "Organization", name: sellerName }
+        : undefined,
+    },
+    aggregateRating: aggregateRating(rating),
+    review: nonEmpty(reviews?.map(review)),
     image,
     url,
-  };
+  } as WithContext<Product>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichProduct;

@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { RichVideoProps } from "@/types/video";
 import JsonLd from "./JsonLd";
 
-const RichVideo: FC<RichVideoProps> = ({ video, ScriptWrap }) => {
+const RichVideo: FC<RichVideoProps> = ({ video, ScriptWrap, extra }) => {
   const {
     name,
     description,
@@ -26,7 +26,7 @@ const RichVideo: FC<RichVideoProps> = ({ video, ScriptWrap }) => {
     embedUrl,
   };
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichVideo;
