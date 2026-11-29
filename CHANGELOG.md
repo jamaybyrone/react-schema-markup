@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/jamaybyrone/react-schema-markup/compare/v2.0.0...v2.0.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* publish only dist and move react to peer dependencies ([#45](https://github.com/jamaybyrone/react-schema-markup/issues/45)) ([063faa2](https://github.com/jamaybyrone/react-schema-markup/commit/063faa2a353a39c44fb47a49cbf2c836eb103ad2))
+
 # [2.0.0](https://github.com/jamaybyrone/react-schema-markup/compare/v1.4.0...v2.0.0) (2026-11-29)
 
 
