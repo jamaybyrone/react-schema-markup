@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { RichDatasetProps } from "@/types/dataset";
 import JsonLd from "./JsonLd";
 
-const RichDataset: FC<RichDatasetProps> = ({ dataset, ScriptWrap }) => {
+const RichDataset: FC<RichDatasetProps> = ({ dataset, ScriptWrap, extra }) => {
   const {
     name,
     description,
@@ -33,7 +33,7 @@ const RichDataset: FC<RichDatasetProps> = ({ dataset, ScriptWrap }) => {
     spatialCoverage,
   };
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichDataset;

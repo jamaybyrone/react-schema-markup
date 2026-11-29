@@ -6,6 +6,7 @@ import JsonLd from "./JsonLd";
 const RichClaimReview: FC<RichClaimReviewProps> = ({
   claimReview,
   ScriptWrap,
+  extra,
 }) => {
   const {
     url,
@@ -34,10 +35,12 @@ const RichClaimReview: FC<RichClaimReviewProps> = ({
     },
     itemReviewed: {
       "@type": "Claim",
-      author: claimAuthorName && {
-        "@type": "Person",
-        name: claimAuthorName,
-      },
+      author: claimAuthorName
+        ? {
+            "@type": "Person",
+            name: claimAuthorName,
+          }
+        : undefined,
       datePublished: claimDatePublished,
     },
     reviewRating: {
@@ -49,7 +52,7 @@ const RichClaimReview: FC<RichClaimReviewProps> = ({
     },
   } as WithContext<ClaimReview>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichClaimReview;

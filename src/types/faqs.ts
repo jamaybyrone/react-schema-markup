@@ -8,4 +8,5 @@ export interface FaqEntity {
 export interface FaqProps {
   faqs: FaqEntity[];
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

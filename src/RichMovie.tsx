@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { RichMovieProps } from "@/types/movie";
 import JsonLd from "./JsonLd";
 
-const RichMovie: FC<RichMovieProps> = ({ movie, ScriptWrap }) => {
+const RichMovie: FC<RichMovieProps> = ({ movie, ScriptWrap, extra }) => {
   const {
     name,
     image,
@@ -24,25 +24,29 @@ const RichMovie: FC<RichMovieProps> = ({ movie, ScriptWrap }) => {
     image,
     description,
     datePublished,
-    director: directorName && {
-      "@type": "Person",
-      name: directorName,
-    },
+    director: directorName
+      ? {
+          "@type": "Person",
+          name: directorName,
+        }
+      : undefined,
     actor: actorNames?.map((actorName) => ({
       "@type": "Person",
       name: actorName,
     })),
-    aggregateRating: ratingValue &&
-      ratingCount && {
-        "@type": "AggregateRating",
-        ratingValue,
-        ratingCount,
-        bestRating,
-        worstRating,
-      },
+    aggregateRating:
+      ratingValue != null && ratingCount
+        ? {
+            "@type": "AggregateRating",
+            ratingValue,
+            ratingCount,
+            bestRating,
+            worstRating,
+          }
+        : undefined,
   } as WithContext<Movie>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichMovie;

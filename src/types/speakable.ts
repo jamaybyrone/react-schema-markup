@@ -9,4 +9,5 @@ export interface SpeakableType {
 export interface RichSpeakableProps {
   speakable: SpeakableType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

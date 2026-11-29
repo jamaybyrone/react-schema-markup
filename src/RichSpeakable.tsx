@@ -3,7 +3,11 @@ import React, { FC } from "react";
 import { RichSpeakableProps } from "@/types/speakable";
 import JsonLd from "./JsonLd";
 
-const RichSpeakable: FC<RichSpeakableProps> = ({ speakable, ScriptWrap }) => {
+const RichSpeakable: FC<RichSpeakableProps> = ({
+  speakable,
+  ScriptWrap,
+  extra,
+}) => {
   const { url, name, cssSelectors } = speakable;
 
   const jsonLd: WithContext<WebPage> = {
@@ -17,7 +21,7 @@ const RichSpeakable: FC<RichSpeakableProps> = ({ speakable, ScriptWrap }) => {
     },
   };
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichSpeakable;

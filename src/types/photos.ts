@@ -12,4 +12,5 @@ export interface PhotoType {
 export interface RichPhotoProps {
   photo: PhotoType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

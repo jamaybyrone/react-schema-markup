@@ -16,4 +16,5 @@ export interface ReviewType {
 export interface RichReviewProps {
   review: ReviewType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

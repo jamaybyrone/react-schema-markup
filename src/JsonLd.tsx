@@ -2,6 +2,7 @@ import React, { ElementType, FC } from "react";
 
 interface JsonLdProps {
   data: object;
+  extra?: Record<string, unknown>;
   ScriptWrap?: ElementType;
 }
 
@@ -19,8 +20,8 @@ export const serializeJsonLd = (data: object): string =>
     .replace(LINE_SEPARATOR, "\\u2028")
     .replace(PARAGRAPH_SEPARATOR, "\\u2029");
 
-const JsonLd: FC<JsonLdProps> = ({ data, ScriptWrap }) => {
-  const json = serializeJsonLd(data);
+const JsonLd: FC<JsonLdProps> = ({ data, extra, ScriptWrap }) => {
+  const json = serializeJsonLd(extra ? { ...data, ...extra } : data);
 
   if (ScriptWrap) {
     // Deprecated escape hatch, kept for backwards compatibility. Wrappers

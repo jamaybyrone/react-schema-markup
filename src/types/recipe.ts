@@ -23,4 +23,5 @@ export interface RecipeType {
 export interface RichRecipeProps {
   recipe: RecipeType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

@@ -58,7 +58,14 @@ Here are some of the schema types that react-schema-markup currently supports:
 - [Speakable](https://developers.google.com/search/docs/appearance/structured-data/speakable)
 - [Vehicle Listing](https://developers.google.com/search/docs/appearance/structured-data/vehicle-listing)
 - [Video](https://developers.google.com/search/docs/appearance/structured-data/video)
-- [WebSite (sitelinks search box)](https://developers.google.com/search/docs/appearance/structured-data/sitelinks-searchbox)
+- [WebSite](https://developers.google.com/search/docs/appearance/site-names)
+
+### Rich result availability
+Google has stopped showing, or limited, rich results for some of these types. The markup is still valid schema.org and can still help search engines understand the page, but don't expect a rich result. Check [Google's search gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) for the current list.
+
+- **Claim Review, Course Info, Vehicle Listing:** Google announced in June 2025 that these rich results are being phased out.
+- **FAQ:** rich results are only shown for well-known government and health sites (since 2023).
+- **Sitelinks search box** (`RichWebSite`'s `searchUrlTemplate`): retired in 2024. `RichWebSite` is still useful for [site names](https://developers.google.com/search/docs/appearance/site-names) via `name` and `alternateName`.
 
 Every component renders on the server: the JSON-LD `<script>` is in the initial HTML, so all crawlers can read it, not only those that run JavaScript. The components are plain functions with no hooks or browser APIs, so they work in React Server Components and in client components alike.
 
@@ -82,6 +89,23 @@ import { RichOrganization } from 'react-schema-markup'
 export default function Page() {
   return <RichOrganization organization={org} />
 }
+```
+
+Every component accepts an `extra` prop, which is shallow-merged over the generated object. Use it for fields a component doesn't cover:
+
+```tsx
+<RichProduct
+  product={product}
+  extra={{ '@id': 'https://example.com/p/1#product', color: 'Black' }}
+/>
+```
+
+For a schema type without a dedicated component, use `JsonLd` directly. It renders on the server and escapes the output safely:
+
+```tsx
+import { JsonLd } from 'react-schema-markup'
+
+<JsonLd data={{ '@context': 'https://schema.org', '@type': 'TattooParlor', name: 'Example' }} />
 ```
 
 > **Don't pass `next/script` as `ScriptWrap`.** `next/script` injects the tag client-side, so the JSON-LD would be missing from the server HTML. `ScriptWrap` is deprecated and kept only for backwards compatibility.

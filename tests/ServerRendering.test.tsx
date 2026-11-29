@@ -58,15 +58,28 @@ describe("server rendering", () => {
     ]);
   });
 
-  it("renders photos on the server with license urls from contentUrl", () => {
+  it("renders photos on the server without inventing license or creator", () => {
     const html = renderToString(
       <RichPhotos
         photo={{ contentUrl: "https://cdn.example.com/a.jpg", creditText: "X" }}
       />
     );
     const jsonLd = extractJsonLd(html);
-    expect(jsonLd.license).toBe("https://cdn.example.com/license");
-    expect(jsonLd.acquireLicensePage).toBe("https://cdn.example.com/license");
+    expect(jsonLd).not.toHaveProperty("license");
+    expect(jsonLd).not.toHaveProperty("acquireLicensePage");
+    expect(jsonLd).not.toHaveProperty("creator");
+  });
+
+  it("exports JsonLd for custom schema types", () => {
+    const lib = require("../src");
+    const html = renderToString(
+      <lib.JsonLd data={{ "@type": "TattooParlor", name: "Por Vida" }} />
+    );
+    expect(extractJsonLd(html)).toEqual({
+      "@type": "TattooParlor",
+      name: "Por Vida",
+    });
+    expect(typeof lib.serializeJsonLd).toBe("function");
   });
 
   it("renders organization on the server", () => {

@@ -13,7 +13,19 @@ export {
   RichDiscussionForumPostingProps,
 } from "@/types/discussionForumPosting";
 
-export { RichEventType, RichEventProps } from "@/types/event";
+export {
+  AgentType,
+  AggregateRatingType,
+  PostalAddressType,
+} from "@/types/common";
+
+export {
+  RichEventType,
+  RichEventProps,
+  EventStatus,
+  EventAttendanceMode,
+  EventOfferType,
+} from "@/types/event";
 
 export { FaqEntity, FaqProps } from "@/types/faqs";
 
@@ -27,15 +39,28 @@ export {
 export {
   LocalBusinessType,
   RichLocalBusinessProps,
+  DayOfWeek,
+  OpeningHoursSpecificationType,
+  OrganizationReference,
 } from "@/types/localBusiness";
 
 export { MovieType, RichMovieProps } from "@/types/movie";
 
-export { OrganizationType, RichOrganizationProps } from "@/types/organization";
+export {
+  OrganizationType,
+  RichOrganizationProps,
+  ContactPointType,
+} from "@/types/organization";
 
 export { PhotoType, RichPhotoProps } from "@/types/photos";
 
-export { ProductType, RichProductProps } from "@/types/product";
+export {
+  ProductType,
+  RichProductProps,
+  ItemAvailability,
+  ItemCondition,
+  ProductReviewType,
+} from "@/types/product";
 
 export { ProfilePageType, RichProfilePageProps } from "@/types/profilePage";
 

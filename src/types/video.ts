@@ -13,4 +13,5 @@ export interface VideoType {
 export interface RichVideoProps {
   video: VideoType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

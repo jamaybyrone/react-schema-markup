@@ -18,4 +18,5 @@ export interface SoftwareApplicationType {
 export interface RichSoftwareApplicationProps {
   app: SoftwareApplicationType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

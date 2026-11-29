@@ -1,3 +1,4 @@
+export { default as JsonLd, serializeJsonLd } from "./JsonLd";
 export { default as RichArticle } from "./RichArticle";
 export {
   default as RichBreadCrumbs,

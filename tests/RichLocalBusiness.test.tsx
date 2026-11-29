@@ -39,7 +39,6 @@ const testCases: TestCase[] = [
         postalCode: "80214",
         addressCountry: "US",
       },
-      sameAs: [],
     },
   },
   {

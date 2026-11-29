@@ -3,7 +3,11 @@ import React, { FC } from "react";
 import { RichJobPostingProps } from "@/types/jobPosting";
 import JsonLd from "./JsonLd";
 
-const RichJobPosting: FC<RichJobPostingProps> = ({ job, ScriptWrap }) => {
+const RichJobPosting: FC<RichJobPostingProps> = ({
+  job,
+  ScriptWrap,
+  extra,
+}) => {
   const {
     title,
     description,
@@ -55,7 +59,7 @@ const RichJobPosting: FC<RichJobPostingProps> = ({ job, ScriptWrap }) => {
     },
   } as WithContext<JobPosting>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichJobPosting;

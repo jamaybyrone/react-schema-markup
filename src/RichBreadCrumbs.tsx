@@ -43,6 +43,7 @@ const RichBreadCrumbs: FC<RichBreadCrumbDataProps> = ({
   items,
   url,
   ScriptWrap,
+  extra,
   ...options
 }) => {
   const breadcrumbs = items ?? (url ? breadcrumbsFromUrl(url, options) : []);
@@ -62,7 +63,7 @@ const RichBreadCrumbs: FC<RichBreadCrumbDataProps> = ({
     })),
   };
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichBreadCrumbs;

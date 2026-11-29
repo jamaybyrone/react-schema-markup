@@ -3,7 +3,11 @@ import React, { FC } from "react";
 import { RichProfilePageProps } from "@/types/profilePage";
 import JsonLd from "./JsonLd";
 
-const RichProfilePage: FC<RichProfilePageProps> = ({ profile, ScriptWrap }) => {
+const RichProfilePage: FC<RichProfilePageProps> = ({
+  profile,
+  ScriptWrap,
+  extra,
+}) => {
   const {
     url,
     personName,
@@ -26,15 +30,18 @@ const RichProfilePage: FC<RichProfilePageProps> = ({ profile, ScriptWrap }) => {
       image: personImage,
       url: personUrl,
       description,
-      interactionStatistic: interactionCount && {
-        "@type": "InteractionCounter",
-        interactionType: `https://schema.org/${interactionType}`,
-        userInteractionCount: interactionCount,
-      },
+      interactionStatistic:
+        interactionCount != null
+          ? {
+              "@type": "InteractionCounter",
+              interactionType: `https://schema.org/${interactionType}`,
+              userInteractionCount: interactionCount,
+            }
+          : undefined,
     },
   } as WithContext<ProfilePage>;
 
-  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} />;
+  return <JsonLd data={jsonLd} ScriptWrap={ScriptWrap} extra={extra} />;
 };
 
 export default RichProfilePage;

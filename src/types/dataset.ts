@@ -15,4 +15,5 @@ export interface DataSetType {
 export interface RichDatasetProps {
   dataset: DataSetType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }

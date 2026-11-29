@@ -17,4 +17,5 @@ export interface ClaimReviewType {
 export interface RichClaimReviewProps {
   claimReview: ClaimReviewType;
   ScriptWrap?: ElementType;
+  extra?: Record<string, unknown>;
 }
