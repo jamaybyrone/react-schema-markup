@@ -1,5 +1,8 @@
 export { default as RichArticle } from "./RichArticle";
-export { default as RichBreadCrumbs } from "./RichBreadCrumbs";
+export {
+  default as RichBreadCrumbs,
+  breadcrumbsFromUrl,
+} from "./RichBreadCrumbs";
 export { default as RichClaimReview } from "./RichClaimReview";
 export { default as RichCourse } from "./RichCourse";
 export { default as RichDataset } from "./RichDataset";

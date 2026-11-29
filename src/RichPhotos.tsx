@@ -1,9 +1,17 @@
-"use client";
-
 import { ImageObject, WithContext } from "schema-dts";
 import React, { FC } from "react";
 import { RichPhotoProps } from "@/types/photos";
 import JsonLd from "./JsonLd";
+
+// Default license URLs are built from the photo's own origin, so this works
+// on the server without any browser globals.
+const originOf = (url: string): string => {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return "";
+  }
+};
 
 const RichPhotos: FC<RichPhotoProps> = ({ photo, ScriptWrap }) => {
   const {
@@ -14,7 +22,7 @@ const RichPhotos: FC<RichPhotoProps> = ({ photo, ScriptWrap }) => {
     copyrightNotice,
     creatorName,
   } = photo;
-  const domain = typeof window !== "undefined" ? window.location.origin : "";
+  const domain = originOf(contentUrl);
 
   const jsonLd: WithContext<ImageObject> = {
     "@context": "https://schema.org",
