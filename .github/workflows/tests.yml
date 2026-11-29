@@ -7,7 +7,7 @@ on:
       - main
 
 env:
-  NODE_VERSION: '21'
+  NODE_VERSION: '24'
 jobs:
   main:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
             ${{ runner.os }}-node-modules-
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run Lint
         run: npm run lint
