@@ -22,7 +22,10 @@
     "react-library",
     "structured-data-markup"
   ],
-  "author": "Jamie Byrne",
+  "author": {
+    "name": "Jamie Byrne",
+    "url": "https://www.jamiebyrne.com"
+  },
   "scripts": {
     "build": "webpack --config webpack.config.js && tsc --emitDeclarationOnly && tsc-alias",
     "lint": "eslint src/**/*.{ts,tsx}",
